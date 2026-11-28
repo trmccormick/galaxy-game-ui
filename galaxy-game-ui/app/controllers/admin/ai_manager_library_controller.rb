@@ -35,91 +35,56 @@ class Admin::AiManagerLibraryController < Admin::BaseController
   private
 
   def task_fixtures
-    [
+    source_tasks = load_source_task_documents.map do |filename, document|
+      task_id = document["task_id"].to_s
       {
-        id: "task_venus_harvest_arrival_v2",
-        name: "Venus Atmospheric Harvester Arrival at Luna",
-        category: "Arrival / offload",
-        capability: "Receive and offload harvested atmospheric cargo",
-        dependencies: ["Luna tank-farm preparation", "Inflatable tank deployment", "Cryogenic receiving capacity"],
-        maturity: "Experimental V2 example",
-        source: "Main game: missions_v2/tasks/task_venus_harvest_arrival_v2.json",
-        notes: "The task represents the receiving/offload operation. It does not define the entire repeatable Venus harvesting mission.",
-        document: {"task_id":"venus_harvest_arrival_v2","version":"2.0","name":"Venus Atmospheric Harvester Arrival at Luna","description":"Venus skimmer arrives at Luna with harvested N₂ + CO₂ payload. Offload requires tank farm infrastructure to be ready.","prerequisites":["task_site_prep_foundation_v2","task_print_inflatable_tank_shells_v2"],"launch_window":{"departure_body":"EARTH-01","arrival_body":"LUNA-01","transit_days":400,"synodic_period_days":584,"note":"Venus skimmer departs Earth around same time as precursor launch. Harvests Venus atmosphere en route."},"payload":{"source_gases":["CO2","N2"],"co2_kg":75000,"n2_kg":30000,"lox_for_return_kg":10000,"methane_remaining_kg":5000},"offload_requirements":{"tank_farm_ready":true,"inflatable_tanks_deployed":true,"minimum_tank_count":3,"cryo_tanks_required":true},"effects":[{"action":"add_to_inventory","target":"luna_settlement","items":[{"name":"N2","amount":30000,"unit":"kg"},{"name":"CO2","amount":75000,"unit":"kg"}]},{"action":"set_status_flag","flag":"venus_n2_delivery_completed","value":true},{"action":"gate_open","target":"habitat_pressurization","description":"N₂ available for habitat pressurization"}],"metadata":{"template":"task_v2","type":"arrival_offload","craft_type":"venus_harvester_skimmer","adapted_from":"venus_harvest_01_phases_v1.json"}},
-        boundary: "A reusable task definition is referenced by mission profiles. A configured execution belongs to a particular run and target."
-      },
+        id: task_id.start_with?("task_") ? task_id : "task_#{task_id}",
+        name: document["name"].presence || filename,
+        category: document.dig("metadata", "type").to_s.humanize.presence || "V2 task",
+        capability: document["description"].presence || "No capability description supplied.",
+        dependencies: Array(document["prerequisites"]),
+        maturity: "Experimental V2 source example",
+        source: "Main game JSON: missions_v2/tasks/#{filename}",
+        notes: task_id == "venus_harvest_arrival_v2" ?
+          "Source-backed arrival/offload example. Its atmospheric payload and mission assumptions remain subject to current game-design review." :
+          "Source-backed experimental task example; not validated for production execution.",
+        document: document,
+        boundary: "This is a reusable task definition. It is not a configured mission run or evidence of live execution integration."
+      }
+    end
+
+    source_ids = source_tasks.map { |task| task[:id] }
+    unresolved_prerequisites = source_tasks.flat_map { |task| task[:dependencies] }.uniq - source_ids
+
+    source_tasks + unresolved_prerequisites.map do |task_id|
       {
-        id: "task_titan_harvest_arrival_v2",
-        name: "Titan Atmospheric Harvester Arrival at Luna",
-        category: "Arrival / offload",
-        capability: "Receive and offload harvested methane cargo for Venus-skimmer refueling",
-        dependencies: ["Cryogenic storage capacity", "Receiving site readiness"],
-        maturity: "Experimental V2 example",
-        source: "Main game: missions_v2/tasks/task_titan_harvest_arrival_v2.json",
-        notes: "Checked-in experimental V2 task example; not validated for production execution.",
-        boundary: "This is a reusable task definition, not a configured mission run.",
-        document: {
-          task_id: "titan_harvest_arrival_v2",
-          version: "2.0",
-          name: "Titan Atmospheric Harvester Arrival at Luna",
-          description: "Titan skimmer arrives at Luna with harvested CH₄ payload for Venus skimmer refueling.",
-          launch_window: {
-            departure_body: "TITAN-01",
-            arrival_body: "LUNA-01",
-            transit_days: 730,
-            note: "Titan skimmers are a fleet — multiple departures needed for sustained operations"
-          },
-          payload: {
-            source_gases: ["CH4"],
-            ch4_kg: 50000,
-            lox_for_return_kg: 10000
-          },
-          offload_requirements: {
-            cryo_tanks_deployed: true,
-            minimum_cryo_tank_count: 5
-          },
-          effects: [
-            {
-              action: "add_to_inventory",
-              target: "luna_settlement",
-              items: [{ name: "CH4", amount: 50000, unit: "kg" }]
-            },
-            {
-              action: "set_status_flag",
-              flag: "titan_ch4_delivery_completed",
-              value: true
-            }
-          ],
-          metadata: {
-            template: "task_v2",
-            type: "arrival_offload",
-            craft_type: "titan_harvester_skimmer"
-          }
-        }
-      },
-      {
-        id: "task_site_prep_foundation_v2",
-        name: "Settlement Site Preparation",
-        category: "Infrastructure prerequisite",
-        capability: "Prepare the receiving site for later operations",
-        dependencies: ["Target site", "Required construction assets"],
-        maturity: "Referenced prerequisite",
-        source: "Referenced by the Venus arrival task",
-        notes: "The prototype does not yet resolve this reference to a complete authoritative task document.",
-        boundary: "Do not infer a production-ready task definition from this reference alone."
-      },
-      {
-        id: "task_print_inflatable_tank_shells_v2",
-        name: "Print Inflatable Tank Shells",
-        category: "Manufacturing prerequisite",
-        capability: "Provide tank shells required by the receiving tank farm",
-        dependencies: ["Manufacturing capability", "Required materials"],
-        maturity: "Referenced prerequisite",
-        source: "Referenced by the Venus arrival task",
-        notes: "The prototype does not yet resolve this reference to a complete authoritative task document.",
+        id: task_id,
+        name: task_id.to_s.delete_prefix("task_").tr("_", " ").humanize,
+        category: "Referenced prerequisite",
+        capability: "Referenced by a source task; no matching task document was found in the mounted V2 task directory.",
+        dependencies: [],
+        maturity: "Unresolved reference",
+        source: "Referenced by missions_v2/tasks/*.json",
+        notes: "This entry is shown to make the unresolved dependency visible. It is not a complete task definition.",
         boundary: "Do not infer a production-ready task definition from this reference alone."
       }
-    ]
+    end
+  end
+
+  def load_source_task_documents
+    directory = GalaxyGame::Paths::MISSIONS_V2_TASKS_PATH
+    return [] unless directory.directory?
+
+    Dir.glob(directory.join("*.json").to_s).sort.filter_map do |file_path|
+      filename = File.basename(file_path)
+      begin
+        document = JSON.parse(File.read(file_path))
+        [filename, document] if document.is_a?(Hash)
+      rescue JSON::ParserError, SystemCallError => error
+        Rails.logger.warn("Skipping AI Manager task source #{file_path}: #{error.message}")
+        nil
+      end
+    end
   end
 
   def mission_fixtures
