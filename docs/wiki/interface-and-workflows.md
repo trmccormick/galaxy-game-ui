@@ -6,29 +6,33 @@
 
 This page describes the interface direction for the new Galaxy Game UI. It is not a final screen specification, visual design system, or implementation task list.
 
-## 1. Three application interfaces
+## 1. Three distinct surfaces
 
-The product has three distinct interfaces. They share a visual language but have different audiences, responsibilities, and workflows.
+The product has three distinct surfaces with different audiences and responsibilities. They share a visual language, but they are not interchangeable.
 
 ### Main Game / Player interface
 
-The player interface supports a person operating within the shared game world. It helps the player understand current context, inspect assets and activity, make decisions, and initiate permitted actions. Its five views (Planetary, Surface, Settlement, Space, Galaxy) are defined in the main game's `galaxyGame/docs/wiki/ui/02_player_view_architecture.md` (canonical product intent).
+The player interface supports a person operating within the shared game world. It helps the player understand current context, inspect assets and activity, make decisions, and initiate permitted actions. Its player views are defined in the main game's `galaxyGame/docs/wiki/ui/02_player_view_architecture.md` (canonical product intent).
 
 ### Admin console
 
-The Admin interface is an operational and administrative workspace for observing, configuring, and validating the game environment. It is not the player's dashboard with extra controls. Its areas include simulation/world-state oversight, infrastructure, system health, data integrity, planetary data, and Map Studio / Digital Twin workflows.
+The Admin interface is an in-application operational and administrative workspace for observing, configuring, and supervising the game environment. It is not the Player Dashboard with extra controls. Its areas include pre-player world build-out and simulation supervision, infrastructure, system health, data integrity, planetary data, and Map Studio / Digital Twin workflows.
 
-### AI Manager interface
+The **World Build-out & Simulation** workspace is the operator-facing place to supervise pre-player universe development. Its intended workflow includes reviewing the current run, selecting a pre-player time rate or pause, advancing to a target time, inspecting resulting world state and AI Manager activity, and correcting permitted operating conditions before resuming. Any accelerated interval or time jump must execute the authoritative simulation for the entire interval; it must not merely update a displayed date. These controls are not available to Players and do not grant arbitrary control over the shared live-universe clock.
 
-The AI Manager interface is an operator-supervision workspace for missions, plans, decisions and their rationale, resource priorities and shortages, asset deployments, execution progress, warnings, intervention, and retained training/validation evidence. Early main-game views are starting references, not a mature UI to copy wholesale.
+### AI Manager workspace
+
+AI Manager is a major operational workspace within Admin, not a separate Player view or a fourth application surface. It exposes mission objectives, plans, decisions and recorded rationale, resource priorities and shortages, asset deployments, execution progress, warnings, and permitted intervention. The Admin operator supervises the AI Manager; the UI must not silently take over its decision authority.
+
+### Developer tools
+
+RSpec, exploratory Rake experiments, developer scripts, code debugging, direct database inspection, and database snapshot/backup/restore remain outside the application UI. Rake experiments are controlled developer tests, not the live-running simulation. Developer time-skip experiments may help evaluate mission approaches, but an Admin time-advance operation must invoke the actual simulation path. Database snapshots are developer recovery/branching tools, not an implied Admin feature.
 
 **Current prototype priority:** Admin and AI Manager before Player. Mock data is acceptable during UI development, but screens and controls must clearly distinguish mock presentation from operations connected to live services.
 
-The three interfaces should share the design system without being forced into identical layouts or navigation.
-
 ## 1A. Workflow boundaries
 
-Player workflows, administrative operations, and AI Manager supervision remain distinct. Reuse of a visualization or data source does not merge audiences or grant permissions. The application/backend remains authoritative for access and permitted operations.
+Player workflows, Admin operations, AI Manager supervision, and developer tooling remain distinct. Reuse of a visualization or data source does not merge audiences or grant permissions. The application/backend remains authoritative for access and permitted operations. Admin UI actions must use application services rather than duplicate simulation logic.
 
 ## 2. Navigation and information architecture
 
