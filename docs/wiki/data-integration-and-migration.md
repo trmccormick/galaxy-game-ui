@@ -10,7 +10,7 @@
 
 The main GalaxyGame Rails application remains the authoritative owner of game data and exposes it to the UI through its API. The Rails 8 UI prototype is an API client; its normal application workflows must obtain game data and submit authorized changes through that API. It must not become a second reader/writer of the main application's files or database.
 
-For local development and UI testing, Docker mounts the main repository's existing `data/json-data/` directory directly into the prototype container, read-only. The mount is configurable with `GALAXY_GAME_REPO_PATH` (default `../galaxyGame`) and appears at `/home/galaxy_game/app/data`; `GALAXY_JSON_DATA_PATH` points the prototype's mirrored path constants at that mount. This reuses the one authoritative set of JSON files—there is no copied or separately maintained prototype data tree. The existing prototype imports mount at `/home/galaxy_game/data` remains separate.
+For local development and UI testing, Docker mounts the main repository's existing `galaxy_game/data/json-data/` directory directly into the prototype container, read-only. The mount is configurable with `GALAXY_GAME_REPO_PATH` (default `../galaxyGame`) and appears at `/home/galaxy_game/app/data`; `GALAXY_JSON_DATA_PATH` points the prototype's mirrored path constants at that mount. This reuses the one authoritative set of JSON files—there is no copied or separately maintained prototype data tree. The existing prototype imports mount at `/home/galaxy_game/data` remains separate.
 
 Treat this mount as a developer/test source for fixture-backed screens, source inspection, and API-contract discovery only. It is not the production data-access path and should not be used to bypass the API in application workflows. Keep it read-only; never write edits back to the main-game JSON tree from the prototype. When a screen is connected to the API, the API response becomes its runtime data source. Test-only direct-file access should remain clearly isolated and labelled.
 
@@ -64,9 +64,9 @@ The later game-domain work for StarSim completion, survey observations/discoveri
 
 ### Sol system fixtures and celestial-object data
 
-For direct local test-data inspection, the prototype container sees the main app's JSON data at `/home/galaxy_game/app/data` through the read-only Docker mount. The source tree remains `data/json-data/` in the main repository; there should be no maintained prototype copy:
+For direct local test-data inspection, the prototype container sees the main app's JSON data at `/home/galaxy_game/data/json-data` through the read-only Docker mount. The source tree remains `galaxy_game/data/json-data/` in the main repository; there should be no maintained prototype copy:
 
-- Main app: `data/json-data/star_systems/` and `data/json-data/generated_star_systems/`
+- Main app: `galaxy_game/data/json-data/star_systems/` and `data/json-data/generated_star_systems/`
 - Prototype container mount: `/home/galaxy_game/app/data/star_systems/` and `/home/galaxy_game/app/data/generated_star_systems/`
 
 These are the current directory roles, not a finalized taxonomy. The main app's `star_systems/` currently contains Sol and real-system starting records with varying levels of completeness; non-Sol records are incomplete inputs for StarSim, not complete playable systems. The generated directory contains generated/completed outputs and fixtures, which are also not guaranteed exhaustive inventories. The organization may be tuned later after the generator, lookup/loading paths, provenance needs, and UI discovery behavior are better understood. Do not reorganize or migrate these directories as part of prototype data-loading work.
