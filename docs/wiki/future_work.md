@@ -1,7 +1,7 @@
 # Future UI Work and Capability Notes
 
 **Status:** Design direction and candidate work, not implementation commitments  
-**Last updated:** 2026-11-09
+**Last updated:** 2026-11-28
 
 This page records useful future interface capabilities so they can become focused implementation tasks when the prototype is ready. It is not a production architecture specification or a commitment to build every item.
 
@@ -94,6 +94,14 @@ The admin interface should support the pre-player buildout workflow:
 5. Correct conditions or mission inputs, then resume and evaluate the result.
 
 Accelerated simulation and manual buildout time jumps must still execute all intervening simulation activity and consequences. The UI must not imply that time jumps skip work or merely alter the displayed date. Pause and manual time jumps are pre-player operator controls; individual players do not control the shared universe clock or its rate.
+
+### Admin application controls versus developer experiments
+
+The Admin UI is an in-application operator workspace. Its eventual run, pause, rate-selection, and time-advance controls must call the authoritative simulation services through permitted application operations. The Admin interface supervises the pre-player world build-out; it is not a wrapper around arbitrary Rake tasks.
+
+RSpec, exploratory Rake experiments, developer scripts, debugging, direct database inspection, and database snapshot/backup/restore remain developer workflows outside the Admin UI. A Rake experiment may test a candidate mission approach or expose gaps, but it is not the live-running simulation. The normal simulation path must process the full elapsed interval when Admin advances pre-player time. Snapshot/backup facilities preserve, restore, compare, or branch developer test states; no Admin snapshot manager is implied.
+
+**Prototype implementation note — 2026-11-28:** The Rails UI prototype now has an initial Admin **World Build-out & Simulation** route, controller, and view scaffold. Its time controls are intentionally disabled and its run state is explicitly unavailable. Luna workstreams are shown as design objectives, not live progress. This scaffold is a presentation starting point, not a connected simulation or approved API contract.
 
 ### Evaluation and training records
 
