@@ -34,6 +34,18 @@ RSpec, exploratory Rake experiments, developer scripts, code debugging, direct d
 
 Player workflows, Admin operations, AI Manager supervision, and developer tooling remain distinct. Reuse of a visualization or data source does not merge audiences or grant permissions. The application/backend remains authoritative for access and permitted operations. Admin UI actions must use application services rather than duplicate simulation logic.
 
+### The UI prototype informs main-game and API design
+
+The Rails UI prototype is a design and requirements-discovery workspace. Its purpose is to establish and evaluate view routes, layouts, navigation, information hierarchy, screen responsibilities, and representative interactions. It is not expected to be a fully functional game application and should not grow duplicate simulation or domain behavior simply to make prototype screens appear live.
+
+The prototype is used to ask what each Player or Admin workflow needs to show and what information or permitted operations the main application must eventually provide. Those findings inform backend design and the future API. The API contract, endpoint design, and backend implementation should be derived from reviewed UI needs and verified against the main game's existing domain code and services; placeholder screen fields are not automatically API requirements.
+
+Prototype screens can use a deliberate mixture of:
+- **Existing GalaxyGame JSON:** real data already present in the main repository, reused to ground layouts and data presentation in actual game structures and values. Its presence does not guarantee completeness or establish that every field is final.
+- **Dummy/fixture data:** illustrative values added where existing JSON or connected functionality does not yet provide enough information to explore a view or workflow. These values help test presentation and reveal possible information needs; they are not live state, confirmed mechanics, or an API contract.
+
+Keep those sources identifiable and replaceable. The same presentation can be exercised with imported JSON or fixtures while the main application remains authoritative for game behavior and the eventual API boundary is designed.
+
 ## 2. Navigation and information architecture
 
 **ESTABLISHED DIRECTION — 2026-11-11**
