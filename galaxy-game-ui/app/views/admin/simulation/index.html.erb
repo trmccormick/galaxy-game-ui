@@ -1,0 +1,93 @@
+<div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+  <div>
+    <p class="text-xs uppercase tracking-widest" style="color:var(--gg-text-dim);">Admin / Simulation</p>
+    <h1 class="gg-section-title">World Build-out &amp; Simulation</h1>
+    <p class="text-sm" style="color:var(--gg-text-secondary);">Supervise pre-player development of the shared world before normal player operation.</p>
+  </div>
+  <span class="text-xs px-3 py-2 rounded" style="background:rgba(255,214,10,.12);color:var(--gg-accent-warning);"><%= @source_label %></span>
+</div>
+
+<section class="gg-grid-panel mb-5">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h2 class="gg-section-title text-lg">Simulation run</h2>
+      <p class="text-sm font-semibold" style="color:var(--gg-accent-warning);"><%= @run_state[:status] %></p>
+      <p class="text-xs mt-2" style="color:var(--gg-text-secondary);">Mode: <%= @run_state[:mode] %></p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 text-xs">
+      <div class="rounded p-3" style="background:var(--gg-bg-surface);">
+        <div style="color:var(--gg-text-dim);">Simulation clock</div>
+        <div class="mt-1 font-semibold"><%= @run_state[:clock] %></div>
+      </div>
+      <div class="rounded p-3" style="background:var(--gg-bg-surface);">
+        <div style="color:var(--gg-text-dim);">Last checkpoint</div>
+        <div class="mt-1 font-semibold"><%= @run_state[:last_checkpoint] %></div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 rounded p-3 text-sm" style="background:rgba(255,214,10,.07);border:1px solid rgba(255,214,10,.2);color:var(--gg-text-secondary);">
+    This is an initial UI scaffold. No time control below invokes the simulation yet. When connected, pause, rate changes, and time advancement must run the authoritative simulation path and process all intervening activity and consequences; they must not merely change the displayed clock.
+  </div>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)] gap-4 mb-5">
+  <section class="gg-grid-panel">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div>
+        <h2 class="gg-section-title text-lg mb-0">Pre-player time controls</h2>
+        <p class="text-xs mt-1" style="color:var(--gg-text-dim);">Operator controls for world build-out, not Player speed settings.</p>
+      </div>
+      <span class="text-xs" style="color:var(--gg-accent-warning);">Not connected</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <% @time_controls.each do |control| %>
+        <div class="rounded p-3" style="background:var(--gg-bg-surface);border:1px solid rgba(0,212,255,.12);">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm"><%= control[:label] %></strong>
+            <button type="button" disabled class="rounded px-2 py-1 text-xs opacity-50 cursor-not-allowed" style="border:1px solid rgba(0,212,255,.25);color:var(--gg-primary);">Unavailable</button>
+          </div>
+          <p class="text-xs mt-2" style="color:var(--gg-text-secondary);"><%= control[:detail] %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="gg-grid-panel">
+    <h2 class="gg-section-title text-lg">Inspection workspace</h2>
+    <p class="text-xs mb-3" style="color:var(--gg-text-dim);">The operator should be able to inspect the actual state and outcomes of an advanced simulation run.</p>
+    <ul class="space-y-3">
+      <% @inspection_categories.each do |item| %>
+        <li class="flex gap-2 text-sm">
+          <span style="color:var(--gg-primary);">•</span>
+          <span><%= item %></span>
+        </li>
+      <% end %>
+    </ul>
+    <div class="mt-4 pt-3" style="border-top:1px solid rgba(0,212,255,.12);">
+      <%= link_to "Open AI Manager oversight →", admin_ai_manager_path, class: "text-sm font-semibold", style: "color:var(--gg-primary);" %>
+    </div>
+  </section>
+</div>
+
+<section class="gg-grid-panel mb-5">
+  <div class="mb-3">
+    <h2 class="gg-section-title text-lg mb-0">Luna build-out objectives</h2>
+    <p class="text-xs mt-1" style="color:var(--gg-text-dim);">Mission and industrial direction for the initial settlement. These are design objectives, not live progress or a fixed task script.</p>
+  </div>
+  <div class="space-y-3">
+    <% @buildout_workstreams.each_with_index do |workstream, index| %>
+      <article class="rounded p-3" style="background:var(--gg-bg-surface);border:1px solid rgba(0,212,255,.12);">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <h3 class="text-sm font-semibold"><%= index + 1 %>. <%= workstream[:name] %></h3>
+          <span class="text-xs" style="color:var(--gg-text-dim);"><%= workstream[:relationship] %></span>
+        </div>
+        <p class="text-sm mt-2" style="color:var(--gg-text-secondary);"><%= workstream[:objective] %></p>
+      </article>
+    <% end %>
+  </div>
+</section>
+
+<section class="gg-grid-panel">
+  <h2 class="gg-section-title text-lg">Developer-only operations remain separate</h2>
+  <p class="text-sm" style="color:var(--gg-text-secondary);">RSpec, exploratory Rake experiments, code debugging, direct database inspection, and database snapshot/backup/restore are developer workflows. They are not controls in this Admin workspace. A future Admin connection may supervise and advance the real pre-player simulation, but it will not expose arbitrary developer tooling.</p>
+</section>
