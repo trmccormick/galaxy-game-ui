@@ -19,6 +19,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard", to: "dashboard#index", as: :dashboard
+    get "simulation", to: "simulation#index", as: :simulation
     get "celestial_bodies", to: "celestial_bodies#index", as: :celestial_bodies
     get "celestial_bodies/:id", to: "celestial_bodies#show", as: :celestial_body
 
