@@ -1,7 +1,7 @@
 # Interface and Workflow Direction
 
 **Status:** Prototype guidance aligned to established product intent  
-**Last updated:** 2026-11-24  
+**Last updated:** 2026-11-29  
 **Scope:** Application interface, player/admin workflows, navigation and screen responsibilities.
 
 This page describes the interface direction for the new Galaxy Game UI. It is not a final screen specification, visual design system, or implementation task list.
@@ -109,6 +109,11 @@ Space Operations is a craft-centered workspace. Selecting a craft changes the co
 - Constellation boundaries are observer-dependent. The current prototype chart is specifically the sky as observed from Sol; when another system is focused, do not present that chart as though it were observed from the selected system. Show that observer-specific sky data is unavailable until it exists.
 - System View must load the focused system's own data. If the fixture/source has no local bodies, facilities, or spatial positions, show that limitation rather than retaining objects from the previous system or inventing positions. Center the in-system spatial presentation on the primary star, or on a supplied system barycenter when that is the appropriate coordinate origin. Draw parent-centered orbital paths from supplied orbital elements (including moons around their parent bodies) where available. If only illustrative display positions exist, any rings derived from those positions must be visibly schematic; do not present them as sourced semi-major axes, periods, or physical ephemerides.
 - Wormhole Network may continue to show the broader configured topology, but it must emphasize the focused system and the selected craft's route. A wormhole route is not the craft's physical galactic position.
+
+- **Multi-galaxy scope — navigation direction aligned to the main game's design:** Galaxy View and its selectors must not assume that the Milky Way is the only galaxy represented by the game. The Milky Way can remain the primary early navigation context, while other galaxies (including Andromeda as a nearby large-galaxy example) remain valid map contexts and destinations. Do not imply that an external galaxy is immediately reachable merely because it can be selected or displayed.
+- Keep three separate facts visible where the available data supports them: a system's identity/galaxy membership, its sourced or approximate physical position, and its actual wormhole connectivity. A known system with an imprecise or unavailable position may still appear in catalogs or the Wormhole Network. A displayed physical location is not automatically an AWS-quality target, and a wormhole edge is not a physical-position marker.
+- The natural-wormhole route can provide access to a connected region for survey and improved positional estimates. That does not guarantee enough exact data to target a particular system independently. The UI should represent the quality/limitations of the available position data without inventing coordinates, target precision, or a new unlock/status model.
+- The candidate System B → Alpha Centauri → Local Bubble expansion → eventual Eden reconnection progression is a narrative/research option only. Do not hard-code this order, named destinations, AWS targeting thresholds, or portal unlock timing into prototype navigation behavior.
 - If the selected craft has no reported current system, do not infer one from its destination or route; show location/context as unavailable.
 
 The current UI fixtures are illustrative. This interaction contract does not establish live telemetry, actual craft movement, or a production data/API schema. The main game remains authoritative for craft location and system state.
