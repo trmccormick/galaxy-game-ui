@@ -7,6 +7,18 @@ This page records the reuse-first direction for bringing existing GalaxyGame vie
 
 EVE Dashboard is the independently developed Python application shared by the user's friend; it connects to the EVE Online API and is distinct from EVE Online itself. The user has approved copying shared JavaScript into the GalaxyGame prototype for testing. Keep copied-source provenance visible, inspect dependencies, and distinguish temporary prototype use from any later production adoption. Do not claim ownership of the source application or assume its license covers production redistribution.
 
+## Space Operations visual reference and API-backed tuning
+
+**OWNER-CONFIRMED CLARIFICATION — 2026-12-19**
+
+The **GalaxyGame Space Operations views** draw presentation and interaction inspiration from the independently developed **EVE Dashboard** application. This is a distinct reference from the view-scale inspirations used elsewhere in GalaxyGame: SimEarth for the planetary/celestial view, Freeciv / Civilization II for the initial strategic surface view, and SimCity for the future settlement view.
+
+The JavaScript work discussed for this UI is to port/adapt selected EVE Dashboard modules as **working examples of presentation and interaction patterns**. These examples are intended to help tune the Space Operations experience against a functioning GalaxyGame API and real, authoritative data. They are not an EVE Dashboard clone, a source of GalaxyGame domain rules, or a substitute for the API. Preserve useful behavior while replacing EVE-specific data shapes, terminology, endpoints, and assumptions with GalaxyGame adapters and contracts.
+
+Known reference modules include `fleet_map.js`, `fleet_builder.js`, `fleet.js`, `market.js`, `chain.js`, `assets.js`, `wealth.js`, and `structures.js`. Recover and inspect the original/current prototype copies before assuming which modules have actually been ported. The prior audit recorded no EVE-derived copies in the active prototype at that time; recheck current state rather than treating the examples as already integrated.
+
+The API remains the authority for operational state, locations, movement, communications, reports, and events. Use fixtures or clearly identified mock payloads only as temporary scaffolding; do not treat them as API contracts. Once the relevant API slice is working, use the ported examples to tune view behavior, data mapping, freshness/loading/error states, and interaction against the real contract. This clarification does not authorize API or UI implementation by itself.
+
 ## 1. Guiding approach
 
 - Recover and inspect any JavaScript already copied or adapted into galaxy-game-ui before creating a second implementation.
