@@ -19,6 +19,18 @@ Known reference modules include `fleet_map.js`, `fleet_builder.js`, `fleet.js`, 
 
 The API remains the authority for operational state, locations, movement, communications, reports, and events. Use fixtures or clearly identified mock payloads only as temporary scaffolding; do not treat them as API contracts. Once the relevant API slice is working, use the ported examples to tune view behavior, data mapping, freshness/loading/error states, and interaction against the real contract. This clarification does not authorize API or UI implementation by itself.
 
+## Relationship to the GalaxyGame movement and view roadmap
+
+The domain roadmap and this UI porting plan have different ownership:
+
+- The [GalaxyGame Travel, Transit, and Mobile-Entity Movement wiki](https://github.com/trmccormick/galaxyGame/blob/upgrade/rails-8.2/docs/wiki/engineering/travel_and_movement.md#plan-of-work-and-dependency-gates) owns the movement-domain boundaries, authoritative state requirements, and dependency order across spacecraft travel, surface-unit movement, API exposure, and the planetary/surface/settlement views.
+- This page owns UI-side reference recovery, JavaScript adaptation, module organization, and presentation/integration behavior.
+- The [Space Operations live API and spatial-data readiness task](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md) is the bounded downstream work item; it must consume GalaxyGame API contracts rather than define simulation behavior.
+
+For movement-dependent UI, the dependency is: verified backend movement and position state → working API contract → UI adapter/data mapping → presentation and interaction tuning with the adapted EVE Dashboard examples. Do not reverse this order by using frontend interpolation, EVE data structures, or mock fixtures as substitutes for missing authoritative movement state.
+
+The three planetary scales remain distinct: planetary/celestial (SimEarth-inspired), strategic surface (Freeciv / Civilization II-inspired), and future settlement (SimCity-inspired). Space Operations' EVE Dashboard inspiration is a separate operational UI reference, not another planetary scale. The settlement view remains future work; no UI porting task should imply it exists today.
+
 ## 1. Guiding approach
 
 - Recover and inspect any JavaScript already copied or adapted into galaxy-game-ui before creating a second implementation.
