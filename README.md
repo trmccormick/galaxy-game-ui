@@ -17,6 +17,8 @@ Start with the [UI project wiki](docs/wiki/README.md). It explains documentation
 
 The [Future UI Work and Capability Notes](docs/wiki/future_work.md) records the current consolidated capability direction, including AI Manager observability, mission/simulation supervision, communications visibility, and player expansion workflows.
 
+The Space Operations views draw presentation and interaction inspiration from the separate EVE Dashboard application. Selected JavaScript modules are being adapted as examples for tuning against a working GalaxyGame API; see the [JavaScript Reuse, Porting, and Module Plan](docs/wiki/javascript-reuse-and-porting-plan.md). EVE code is a reference, not GalaxyGame authority or a clone target.
+
 ## Documentation ownership
 
 - `galaxyGame` — main game application, game-domain code, JSON data, and authoritative domain wiki.
