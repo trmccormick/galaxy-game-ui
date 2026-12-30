@@ -258,7 +258,7 @@ A targeted backport into the main application can still be considered if a parti
 
 The two repositories are separate Rails applications on different Rails generations:
 
-- **Main GalaxyGame application:** Rails 7.x; proposed API provider and owner of authoritative game state.
+- **Main GalaxyGame application:** Rails 8.1; proposed API provider and owner of authoritative game state.
 - **Galaxy Game UI prototype:** Rails 8.x (the inspected baseline was Rails 8.1); proposed UI/client application.
 
 If the API/client arrangement is adopted, both applications would normally run during integrated local development: the Rails 8.1 application serves the API, and the Rails 8 application serves the prototype UI. They remain separate processes and separate Git repositories.
@@ -283,7 +283,7 @@ one developer startup command (proposal)
   ├─ PostgreSQL service
   │    ├─ main GalaxyGame database
   │    └─ optional prototype-owned database
-  ├─ main GalaxyGame Rails 7 process (API provider)
+  ├─ main GalaxyGame Rails 8.1 process (API provider)
   └─ Galaxy Game UI Rails 8 process (prototype/client)
              │
              └── HTTP requests to main app API
