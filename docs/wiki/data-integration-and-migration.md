@@ -1,8 +1,22 @@
 # Data Integration and Backend Integration Proposal
 
 **Status:** PROPOSAL — for review; not yet adopted or implemented  
-**Last updated:** 2026-11-11  
+**Last updated:** 2026-12-30  
 **Scope:** JSON data access, Rails API responsibilities, JavaScript integration and progressive migration from the main game.
+
+## Current implementation and ownership clarification — 2026-12-30
+
+This page remains a **proposal**, not a record that the production API boundary has been implemented. The main GalaxyGame application is also Rails 8; older Rails 7 references elsewhere in this proposal are stale and should not be used for current runtime assumptions.
+
+The current responsibility split is:
+
+- Main GalaxyGame owns authoritative game data, simulation/domain behavior, backend/API services, asset identity, asset generation, and source-side asset delivery.
+- This UI repository owns frontend views, JavaScript renderers, presentation, navigation, interactions, and adapters consuming main-app data/assets.
+- The UI is progressively receiving existing frontend work from the main application. This porting transition is not complete; inspect current source and already-ported components before assigning work.
+
+Current source evidence includes an existing `Lookup::StarSystemLookupService` in the UI application, used by the Space controller to read shared system JSON, alongside fixture-backed Space data. Planetary still has controller-built mock values, and the Player Surface view has not yet been found in the inspected source tree. The development JSON mount is a read-only integration/testing bridge, not a production API.
+
+The long-term direction remains a main-app-owned API consumed by the UI, but the contract and migration sequence must be discovered against the actual JavaScript, data shapes, and current services. Preserve existing JavaScript behavior where practical; use adapters and focused payloads rather than rewriting renderers to fit a premature API.
 
 ## 1. Immediate prototype data approach
 
