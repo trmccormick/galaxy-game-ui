@@ -261,7 +261,7 @@ The two repositories are separate Rails applications on different Rails generati
 - **Main GalaxyGame application:** Rails 7.x; proposed API provider and owner of authoritative game state.
 - **Galaxy Game UI prototype:** Rails 8.x (the inspected baseline was Rails 8.1); proposed UI/client application.
 
-If the API/client arrangement is adopted, both applications would normally run during integrated local development: the Rails 7 application serves the API, and the Rails 8 application serves the prototype UI. They remain separate processes and separate Git repositories.
+If the API/client arrangement is adopted, both applications would normally run during integrated local development: the Rails 8.1 application serves the API, and the Rails 8 application serves the prototype UI. They remain separate processes and separate Git repositories.
 
 A convenient developer experience could start the required processes with one command (for example, a shared Docker Compose or process-orchestration setup). This is only a local startup convenience; it does not merge the applications or their responsibilities. The exact command, ports, environment variables, health checks, and orchestration tool remain OPEN.
 
@@ -269,7 +269,7 @@ A convenient developer experience could start the required processes with one co
 
 A single local PostgreSQL server/container could host more than one logical database. The important boundary is database ownership, not the number of Postgres containers:
 
-- The main Rails 7 application connects to and owns its existing game database.
+- The main Rails 8.1 application connects to and owns its existing game database.
 - The Rails 8 prototype must obtain game state through the main application's API; it must not read or write the main application's game tables directly.
 - If the prototype needs persistence for UI-owned concerns (for example, its own user/session or saved UI preferences), it could use a separate logical database on the same PostgreSQL server.
 - If the prototype does not need its own persistent records, it may not need a separate database at all.
