@@ -1,32 +1,27 @@
 # Galaxy Game UI
 
-This repository is the separate application and interface-development workspace for the new Galaxy Game experience.
+This repository contains the separate Rails 8.1 application used to develop and implement GalaxyGame's frontend views, rendering, presentation, and UI interactions.
 
-The project is evolving from a visual prototype into the foundation of the new interface:
+## Responsibility boundary
 
-- **JavaScript** is the primary presentation and interaction layer.
-- **This prototype uses Rails 8.x** as its UI application framework.
-- **The existing main GalaxyGame application uses Rails 7.x.**
-- **Proposed, not yet adopted:** the main Rails 7 application would expose the game API, and this Rails 8 prototype would consume it. The main application would retain authoritative game state, domain services, validation, persistence, and simulation behavior; the prototype would focus on presentation and interaction.
-- The two applications would run separately during integrated development. A one-command startup setup and one PostgreSQL server with separate logical databases are options to evaluate; the prototype must not directly access the main application's game tables.
-- Mock data may continue to support screen development, clearly separated from live API data. API endpoints, process orchestration, and database arrangements remain to be designed and approved.
+- **Main `galaxyGame` application:** authoritative game data and domain behavior, simulation, JSON data, backend services/API, asset generation, asset identity and source-side asset delivery contracts.
+- **This `galaxy-game-ui` application:** frontend routes/views, JavaScript renderers, presentation, navigation, interaction behavior, and adapters that consume data and assets supplied by the main application.
+- **Cross-repository integration:** UI work may expose missing or awkward data requirements. Record those findings and coordinate a minimal contract with the main application; do not create a second simulation/backend or assume an API contract that has not been verified.
+
+The UI is progressively receiving existing view work from the main GalaxyGame application. This is a porting and responsibility shift, not a completed migration: inspect current source and already-ported code before assigning or duplicating work. Main-app asset generation remains in the main repository; consuming and displaying those assets is frontend work here.
 
 ## Project documentation
 
-Start with the [UI project wiki](docs/wiki/README.md). It explains documentation ownership, current application direction, and links to the supporting architecture, interface, migration, planning, and evidence pages.
+Start with the [UI project wiki](docs/wiki/README.md). It documents interface intent, presentation behavior, architecture, porting, and integration planning. Main-app wiki pages remain authoritative for game-domain rules and product intent.
 
-The [Future UI Work and Capability Notes](docs/wiki/future_work.md) records the current consolidated capability direction, including AI Manager observability, mission/simulation supervision, communications visibility, and player expansion workflows.
+The [JavaScript Reuse, Porting, and Module Plan](docs/wiki/javascript-reuse-and-porting-plan.md) records the reuse-first approach. Inspect existing GalaxyGame JavaScript/renderers and assets before implementing replacements. Preserve behavior where practical and adapt only what is needed for this UI application.
 
-The Space Operations views draw presentation and interaction inspiration from the separate EVE Dashboard application. Selected JavaScript modules are being adapted as examples for tuning against a working GalaxyGame API; see the [JavaScript Reuse, Porting, and Module Plan](docs/wiki/javascript-reuse-and-porting-plan.md). EVE code is a reference, not GalaxyGame authority or a clone target.
+## Data and integration status
 
-## Documentation ownership
+The main application is Rails 8 as well. The intended long-term separation is a main-app-owned data/API boundary consumed by this UI application, but that split is not complete. Existing Rails lookup services and read-only development JSON mounts are prototype integration mechanisms, not proof that a production API contract is implemented.
 
-- `galaxyGame` — main game application, game-domain code, JSON data, and authoritative domain wiki.
-- This repository — UI application architecture, interface design, presentation behavior, and integration/migration planning.
-- `agent-tasks` — actionable implementation tasks, review queue, status notes, and session handoffs.
+Mock and fixture data may be used for presentation experiments when clearly identified. It must not be mistaken for authoritative game data, live simulation state, or an approved API schema.
 
-The main game's current code and authoritative domain documentation define game rules and behavior. This repository's wiki defines how the UI should present and interact with those capabilities. Do not treat placeholder data or mock fixtures as authoritative game data.
+## Current implementation
 
-## Current status
-
-The UI foundation is under active development. Final navigation, page structure, visual design, API resource contracts, and exact backend migration sequence remain open unless recorded as decided in the project wiki.
+Planetary and Space Player pages are present in this repository. Their existence does not mean their data paths are fully live or API-backed. The Player Surface route/view/renderer was not found in the inspected source snapshot. Re-check current code before treating any port task as complete.
